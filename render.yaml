@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: product-os-analysis
+    runtime: node
+    plan: starter
+    buildCommand: node --check server.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    disk:
+      name: analysis-state
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: CLOUD_MODE
+        value: "1"
+      - key: JOB_DIR
+        value: /var/data/jobs
+      - key: NODE_VERSION
+        value: "22.18.0"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
